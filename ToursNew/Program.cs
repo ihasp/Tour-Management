@@ -47,7 +47,7 @@ builder.Services.AddScoped<IReservationService, ReservationService>();
 
 builder.Services.AddScoped<ITripService, TripService>();
 
-builder.Services.AddAutoMapper(AppDomain.CurrentDomain.GetAssemblies());
+builder.Services.AddAutoMapper(_ => { }, typeof(ClientsProfile));
 
 //validators
 builder.Services.AddScoped<IValidator<Client>, ClientValidator>();
